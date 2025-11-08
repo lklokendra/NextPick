@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextPick | Trending</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape1"></div>
+        <div class="shape2"></div>
+    </div>
+    
+    <header class="main-header glass">
+        <a href="index.html" class="logo">NextPick</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Genres ▼</a>
+                    <div class="dropdown-content glass">
+                        <a href="index.html#genre=action">Action</a>
+                        <a href="index.html#genre=comedy">Comedy</a>
+                        <a href="index.html#genre=scifi">Sci-Fi</a>
+                        <a href="index.html#genre=horror">Horror</a>
+                        <a href="index.html#genre=drama">Drama</a>
+                        <a href="index.html#genre=romance">Romance</a>
+                    </div>
+                </li>
+                <li><a href="trending.html">Trending</a></li>
+                <li><a href="mylist.html">My List</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" style="text-align: center;">
+        <h1 style="margin-top: 3rem; font-size: 3rem;">🔥 Trending Movies & Shows</h1>
+        <p style="margin-top: 1rem; color: #aaa;">This page will eventually display all current global trends using an API.</p>
+        
+        <div class="movie-showcase" style="margin-top: 3rem;">
+            <h2>Top 8 Trending Now</h2>
+            <div class="movie-grid">
+                <div class="movie-card glass"><img src="https://image.tmdb.org/t/p/w500/sh7Rg8Er3tFcN9BpKIPOMvALgZd.jpg" alt="Trending 1"><div class="card-info"><h3>Trending Hit 1</h3><p>2024 • Action</p></div></div>
+                <div class="movie-card glass"><img src="https://image.tmdb.org/t/p/w500/kDp1vUB0mnY3_FR2a2p4MN3s2j3.jpg" alt="Trending 2"><div class="card-info"><h3>Trending Hit 2</h3><p>2024 • Sci-Fi</p></div></div>
+                <div class="movie-card glass"><img src="https://image.tmdb.org/t/p/w500/7CzWCpso4P4Q2t0fC1i0j2aTk6h.jpg" alt="Trending 3"><div class="card-info"><h3>Trending Hit 3</h3><p>2024 • Drama</p></div></div>
+                <div class="movie-card glass"><img src="https://image.tmdb.org/t/p/w500/v5XyXZe8FADw8iHupB4L7QOAwH9.jpg" alt="Trending 4"><div class="card-info"><h3>Trending Hit 4</h3><p>2024 • Comedy</p></div></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,416 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --bg-color: #0d1117; /* Very dark navy, almost black */
+    --text-color: #e6edf3;
+    --accent-color: #c9b47f; /* Muted, classy gold */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevents scrollbars from background shapes */
+}
+
+/* --- Background Shapes --- */
+.background-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.shape1, .shape2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+}
+
+.shape1 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, rgba(31, 81, 255, 0.3), rgba(10, 25, 47, 0.3));
+    top: -100px;
+    left: -150px;
+}
+
+.shape2 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, rgba(121, 82, 179, 0.3), rgba(46, 16, 101, 0.2));
+    bottom: -50px;
+    right: -100px;
+}
+
+/* --- The Glassmorphism Effect Class --- */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* For Safari */
+    border-radius: 1rem;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 var(--shadow-color);
+}
+
+/* --- Header & Navigation (FIXED) --- */
+.main-header {
+    /* New fixed styling */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50; /* Ensure header stays on top */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-radius: 0; /* Remove rounded corners for full width */
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.main-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.main-header nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s ease;
+    padding: 0.5rem 0; /* Add padding for click area */
+    display: block;
+}
+
+.main-header nav a:hover {
+    color: var(--accent-color);
+}
+
+/* --- Genre Dropdown Styles --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%; /* Position right below the button */
+    left: 0;
+    min-width: 160px;
+    z-index: 51;
+    padding: 0.5rem 0;
+    border-radius: 0.5rem;
+}
+
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 8px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--glass-border);
+    color: var(--accent-color);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* --- Layout & Components --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Added top padding to prevent content from hiding under fixed header */
+    padding: 6rem 2rem 2rem; 
+}
+
+/* Hero section now just gets its default padding */
+.hero {
+    text-align: center;
+    padding: 0 0 4rem 0; 
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    color: rgba(230, 237, 243, 0.7);
+    max-width: 60ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.search-bar {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    padding: 0.5rem;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.search-bar input::placeholder {
+    color: rgba(230, 237, 243, 0.5);
+}
+
+.search-bar button {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-bar button:hover {
+    background-color: #e0d0a8;
+}
+
+.cta-button {
+    background-color: transparent;
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+
+/* --- Movie Grid & Cards --- */
+.movie-showcase {
+    padding-top: 2rem;
+}
+
+.movie-showcase h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    padding-left: 0.5rem;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.movie-card {
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3);
+}
+
+.movie-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-info {
+    padding: 1rem;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(230, 237, 243, 0.7);
+}
+
+/* --- Questionnaire Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 17, 23, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.3s ease, opacity 0.3s ease;
+}
+
+/* Show modal when it's the target (when cta-button is clicked) */
+.modal-overlay:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    position: relative;
+    padding: 1.5rem; /* Reduced padding for more vertical space */
+    width: 90%;
+    max-width: 600px;
+    height: 85vh; /* Give modal a max height for small screens */
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* FIX: New inner container for scrollable content */
+.glass-modal-content-scroll {
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding: 0 1.5rem 1.5rem 1.5rem; /* Padding for the inner content */
+    flex-grow: 1; /* Allows it to fill space if content is short */
+    /* Custom scrollbar styling for aesthetics */
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-color) var(--glass-bg);
+}
+
+/* Remove default link behavior top padding from outer modal content */
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    padding-top: 1.5rem;
+    flex-shrink: 0; /* Prevent h2 from shrinking on scroll */
+}
+
+.close-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    font-size: 2.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+    line-height: 1;
+    z-index: 101;
+}
+
+.question {
+    margin-bottom: 2rem;
+}
+
+.question h3 {
+    font-weight: 400;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.options button {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    padding: 0.7rem 1.2rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Highlights the single selected option */
+.options button.selected-option {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--bg-color);
+    font-weight: 600;
+    transform: scale(1.05);
+}
+
+.options button:not(.selected-option):hover {
+    background-color: var(--glass-border);
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.find-movie-btn {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.find-movie-btn:hover {
+    background-color: #e0d0a8;
+}
